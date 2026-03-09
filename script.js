@@ -1,7 +1,6 @@
 // JavaScript for Budgeting App
 
 // DOM Elements
-const themeToggle = document.getElementById('themeToggle');
 const monthSelect = document.getElementById('monthSelect');
 const incomeInput = document.getElementById('incomeInput');
 const expensesContainer = document.getElementById('expensesContainer');
@@ -47,8 +46,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     updateChart(); 
     populateExpenseCategoriesSelect(); 
     updateIndividualExpenseChart(); 
-    applySavedTheme();
-    updateThemeToggleButton(); 
 
     // Moved event listeners inside DOMContentLoaded to ensure elements are loaded
     printBudgetBtn.addEventListener('click', () => {
@@ -69,37 +66,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 });
 
-/**
- * Updates the theme toggle button's text content with appropriate emoji.
- */
-function updateThemeToggleButton() {
-    const isDarkMode = document.body.classList.contains('dark');
-    themeToggle.textContent = isDarkMode ? '☀️' : '🌙';
-}
-
-/**
- * Toggles between light and dark mode themes.
- * Saves the current theme preference to local storage.
- */
-themeToggle.addEventListener('click', () => {
-    document.body.classList.toggle('dark');
-    const isDarkMode = document.body.classList.contains('dark');
-    localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
-    updateThemeToggleButton(); 
-    // Re-render both charts to pick up theme colors
-    updateChart();
-    updateIndividualExpenseChart(expenseCategorySelect.value);
-});
-
-/**
- * Applies the theme preference saved in local storage.
- */
-function applySavedTheme() {
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'dark') {
-        document.body.classList.add('dark');
-    }
-}
 
 /**
  * Generates month options for the month selector.
@@ -625,8 +591,8 @@ expenseCategorySelect.addEventListener('change', (event) => {
     updateIndividualExpenseChart(event.target.value);
 });
 
-// Re-render chart on theme change to update colors
-themeToggle.addEventListener('click', () => {
+// Re-render chart on theme change (triggered by theme.js)
+window.addEventListener('themeChanged', () => {
     // Give a slight delay to allow CSS transition to apply to body
     setTimeout(() => {
         updateChart();
